@@ -1,53 +1,53 @@
 package com.cabs.cabs.entity;
 
 import java.util.UUID;
+import jakarta.persistence.*;
 
-public class user {
+@Entity
+@Table(name = "User")
+@Inheritance(strategy = InheritanceType.JOINED)
+public class User {
 
-    private  UUID Id ;
-    private String Fullname;
-    private String Email ;
-    private String Password;
-    private String PhoneNumber;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id")
+    private UUID id;
 
-    public UUID getId() {
-        return Id;
+    @Column(name = "full_name", nullable = false)
+    private String fullName;
+
+    @Column(name = "email", unique = true, nullable = false)
+    private String email;
+
+    @Column(name = "password", nullable = false)
+    private String password;
+
+    @Column(name = "phone_number")
+    private String phoneNumber;
+
+    // Constructors
+    public User() {}
+
+    public User(String fullName, String email, String password, String phoneNumber) {
+        this.fullName = fullName;
+        this.email = email;
+        this.password = password;
+        this.phoneNumber = phoneNumber;
     }
 
-    public void setId(UUID id) {
-        Id = id;
-    }
-
-    public String getFullname() {
-        return Fullname;
-    }
-
-    public void setFullname(String fullname) {
-        Fullname = fullname;
-    }
-
-    public String getEmail() {
-        return Email;
-    }
-
-    public void setEmail(String email) {
-        Email = email;
-    }
-
-    public String getPassword() {
-        return Password;
-    }
-
-    public void setPassword(String password) {
-        Password = password;
-    }
-
-    public String getPhoneNumber() {
-        return PhoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        PhoneNumber = phoneNumber;
-    }
-
+    // Getters and Setters
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
+    
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+    
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    
+    public String getPhoneNumber() { return phoneNumber; }
+    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
 }
