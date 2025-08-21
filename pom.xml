@@ -55,10 +55,10 @@
 
 		</dependency>
 
-		<dependency>
+		<!--<dependency>
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-core</artifactId>
-		</dependency>
+		</dependency>-->
 
 		
 		<!-- Spring Security -->
@@ -88,8 +88,13 @@
 	        <artifactId>jjwt-jackson</artifactId> <!-- or jjwt-gson if you prefer Gson -->
 	        <version>0.11.5</version>
 	        <scope>runtime</scope>
-	    </dependency>	    
-	    
+	    </dependency>
+
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
 	</dependencies>
 
 	<build>

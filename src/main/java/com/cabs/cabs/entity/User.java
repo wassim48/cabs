@@ -4,25 +4,25 @@ import java.util.UUID;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "User")
+@Table(name = "Users")
 @Inheritance(strategy = InheritanceType.JOINED)
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "id")
+    @Column(name = "Id")
     private UUID id;
 
-    @Column(name = "full_name", nullable = false)
+    @Column(name = "FullName", nullable = false)
     private String fullName;
 
-    @Column(name = "email", unique = true, nullable = false)
+    @Column(name = "Email", unique = true, nullable = false)
     private String email;
 
-    @Column(name = "password", nullable = false)
+    @Column(name = "Password", nullable = false)
     private String password;
 
-    @Column(name = "phone_number")
+    @Column(name = "PhoneNumber")
     private String phoneNumber;
 
     // Constructors
