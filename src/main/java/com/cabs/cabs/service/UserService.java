@@ -9,6 +9,5 @@ public interface UserService {
 
     List<CabinetAdmin> FindAllCabinetAdmins();
     List<PlatformAdmin> FindAllPlatformAdmins();
-    PlatformAdmin CreatePlatformAdmin(PlatformAdmin platformAdmin);
 
 }

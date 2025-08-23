@@ -107,37 +107,4 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid email or password");
         }
     }
-
-
-
-
-    @GetMapping("/test/client")
-    @PreAuthorize("hasRole('CLIENT')")
-    public ResponseEntity<String> testClient() {
-        return ResponseEntity.ok("Hello, Client! You have access.");
-    }
-
-    @GetMapping("/test/cabinet-admin")
-    @PreAuthorize("hasRole('CABINET_ADMIN')")
-    public ResponseEntity<String> testCabinetAdmin() {
-        return ResponseEntity.ok("Hello, Cabinet Admin! You have access.");
-    }
-
-    @GetMapping("/test/cabinet-manager")
-    @PreAuthorize("hasRole('CABINET_MANAGER')")
-    public ResponseEntity<String> testCabinetManager() {
-        return ResponseEntity.ok("Hello, Cabinet Manager! You have access.");
-    }
-
-    @GetMapping("/test/platform-admin")
-    @PreAuthorize("hasRole('PLATFORM_ADMIN')")
-    public ResponseEntity<String> testPlatformAdmin() {
-        return ResponseEntity.ok("Hello, Platform Admin! You have access.");
-    }
-
-    @GetMapping("/test/all")
-    @PreAuthorize("hasRole('USER')")
-    public ResponseEntity<String> testAllUsers() {
-        return ResponseEntity.ok("Hello, any authenticated user! You have access.");
-    }
 }

@@ -24,8 +24,5 @@ public class UserServiceImpl implements UserService {
         return cabinetAdminRepository.findAll();
     }
     public List<PlatformAdmin> FindAllPlatformAdmins() {return platformAdminRepository.findAll();}
-    public PlatformAdmin CreatePlatformAdmin(PlatformAdmin platformAdmin)
-    {
-        return platformAdminRepository.save(platformAdmin);
-    }
+
 }

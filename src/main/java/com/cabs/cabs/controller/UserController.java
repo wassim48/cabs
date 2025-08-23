@@ -6,6 +6,7 @@ import com.cabs.cabs.entity.PlatformAdmin;
 import com.cabs.cabs.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,11 +41,5 @@ public class UserController {
             return ResponseEntity.noContent().build(); // 204
         }
         return ResponseEntity.ok(list); // 200
-    }
-
-    @PostMapping("/platform-admins")
-    public ResponseEntity<PlatformAdmin> createCabinetAdmin(@RequestBody PlatformAdmin manager) {
-        PlatformAdmin saved = userService.CreatePlatformAdmin(manager);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved); // 201
     }
 }
