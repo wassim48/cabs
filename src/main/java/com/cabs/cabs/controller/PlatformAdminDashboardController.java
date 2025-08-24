@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/padashboard")
+@RequestMapping("/api/platform-admin-dashboard")
 public class PlatformAdminDashboardController {
 
     private final PlatformAdminDashboardService dashboardService;
