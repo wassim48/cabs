@@ -25,6 +25,9 @@ public class PlatformAdminDashboardController {
         return dashboardService.GetCountUsers();
     }
     @PreAuthorize("hasRole('PLATFORM_ADMIN')")
+    @GetMapping("/cabinets")
+    public long getCountCabinets() {return dashboardService.GetCountCabinets();}
+    @PreAuthorize("hasRole('PLATFORM_ADMIN')")
     @GetMapping("/clients")
     public long getCountClients() {
         return dashboardService.GetCountClients();
