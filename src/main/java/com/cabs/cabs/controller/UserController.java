@@ -1,12 +1,9 @@
 package com.cabs.cabs.controller;
 
 import com.cabs.cabs.entity.CabinetAdmin;
-import com.cabs.cabs.entity.CabinetManager;
 import com.cabs.cabs.entity.PlatformAdmin;
 import com.cabs.cabs.service.UserService;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
