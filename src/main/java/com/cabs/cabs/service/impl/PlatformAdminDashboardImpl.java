@@ -23,43 +23,51 @@ public class PlatformAdminDashboardImpl implements PlatformAdminDashboardService
         this.cabinetAdminRepository = cabinetAdminRepository;
         this.cabinetRepository = cabinetRepository;
     }
-
+    @Override
     public long GetCountUsers()
     {
        return userRepository.count();
     }
+    @Override
     public long GetCountCabinets() {return cabinetRepository.count();}
+    @Override
     public long GetCountClients()
     {
         return clientRepository.count();
     }
+    @Override
     public long GetCountAppointments()
     {
         return appointmentRepository.count();
     }
+    @Override
     public long GetCountCabinetAdmins()
     {
         return cabinetAdminRepository.count();
     }
 
+    @Override
     public List<CountResponse> getAppointmentsDaily() {
         return appointmentRepository.getCountAppointmentsDaily()
                 .stream()
                 .map(r -> new CountResponse(r[0].toString(), (Long) r[1]))
                 .toList();
     }
+    @Override
     public List<CountResponse> getAppointmentsMonthly() {
         return appointmentRepository.getCountAppointmentsMonthly()
                 .stream()
                 .map(r -> new CountResponse(r[0].toString(), (Long) r[1]))
                 .toList();
     }
+    @Override
     public List<CountResponse> getAppointmentsYearly() {
         return appointmentRepository.getCountAppointmentsYearly()
                 .stream()
                 .map(r -> new CountResponse(r[0].toString(), (Long) r[1]))
                 .toList();
     }
+    @Override
     public List<CountResponse> getAppointmentsHourly() {
         return appointmentRepository.getCountAppointmentsHourly()
                 .stream()

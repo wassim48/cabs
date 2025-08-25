@@ -33,10 +33,12 @@ public class UserServiceImpl implements UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Override
     public List<CabinetAdmin> FindAllCabinetAdmins() {
         return cabinetAdminRepository.findAll();
     }
 
+    @Override
     public List<PlatformAdmin> FindAllPlatformAdmins() {
         return platformAdminRepository.findAll();
     }
