@@ -25,7 +25,10 @@ public class Appointment {
     
     @Column(name = "reason_id")
     private Integer reasonId;
-    
+    @Column(name = "created_at", nullable = false, updatable = false)
+    @Temporal(TemporalType.TIMESTAMP)
+    private java.util.Date createdAt;
+
     // Relationships
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id", insertable = false, updatable = false)
@@ -48,6 +51,7 @@ public class Appointment {
         this.cabinetId = cabinetId;
         this.trackingCode = trackingCode;
         this.reasonId = reasonId;
+        this.createdAt = new java.util.Date();
     }
     
     // Getters and Setters
@@ -77,4 +81,7 @@ public class Appointment {
     
     public Reason getReason() { return reason; }
     public void setReason(Reason reason) { this.reason = reason; }
+
+    public java.util.Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(java.util.Date createdAt) { this.createdAt = createdAt; }
 }

@@ -18,19 +18,23 @@ public class CabinetManagerServiceImpl implements CabinetManagerService {
         this.cabinetManagerRepository = cabinetmanagerrepository;
     }
 
+    @Override
     public CabinetManager CreateCabinetManager (CabinetManager cabinetManager)
     {
         return cabinetManagerRepository.save(cabinetManager);
     }
 
+    @Override
     public List<CabinetManager> FindAllCabinetManagers()
     {
         return cabinetManagerRepository.findAll();
     }
+    @Override
     public Optional<CabinetManager>  FindCabinetManagerById (UUID id)
     {
         return cabinetManagerRepository.findById(id);
     }
+    @Override
     public CabinetManager UpdateCabinetManager(UUID id, CabinetManager cabinetManager)
     {
         CabinetManager existing = cabinetManagerRepository.findById(id)
@@ -43,6 +47,7 @@ public class CabinetManagerServiceImpl implements CabinetManagerService {
         return cabinetManagerRepository.save(existing);
     }
 
+    @Override
     public void DeleteCabinetManager(UUID id)
     {
         cabinetManagerRepository.deleteById(id);
