@@ -1,12 +1,13 @@
 package com.cabs.cabs.repository;
 
-import com.cabs.cabs.entity.Appointment;
+import java.util.List;
+import java.util.UUID;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.util.UUID;
-import java.util.List;
+import com.cabs.cabs.entity.Appointment;
 
 
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
@@ -36,10 +37,10 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     List<Object[]> getCountAppointmentsHourly();
 
     // By Reason
-    @Query("SELECT a.reason.name, COUNT(a) " +
+    @Query("SELECT a.reason.label, COUNT(a) " +
             "FROM Appointment a " +
             "WHERE a.cabinet.id = :cabinetId " +
-            "GROUP BY a.reason.name")
+            "GROUP BY a.reason.label")
     List<Object[]> getCountAppointmentsByReasonByCabinet(@Param("cabinetId") Integer cabinetId);
 
     // By Day
