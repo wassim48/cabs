@@ -18,7 +18,7 @@ public class CabinetService {
         return repository.findAll();
     }
 
-    public Cabinet getById(Integer id) {
+    public Cabinet getById(Long id) {
         return repository.findById(id).orElseThrow(() -> new RuntimeException("Cabinet not found with id " + id));
     }
 
@@ -26,7 +26,7 @@ public class CabinetService {
         return repository.save(cabinet);
     }
 
-    public Cabinet update(Integer id, Cabinet updated) {
+    public Cabinet update(Long id, Cabinet updated) {
         Cabinet cabinet = getById(id);
         cabinet.setLabel(updated.getLabel());
         cabinet.setStatus(updated.getStatus());
@@ -38,7 +38,7 @@ public class CabinetService {
         return repository.save(cabinet);
     }
 
-    public void delete(Integer id) {
+    public void delete(Long id) {
         repository.deleteById(id);
     }
 }

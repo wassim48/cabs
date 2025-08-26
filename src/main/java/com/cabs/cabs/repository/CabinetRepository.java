@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.cabs.cabs.entity.Cabinet;
 
 @Repository
-public interface CabinetRepository extends JpaRepository<Cabinet, Integer> {
+public interface CabinetRepository extends JpaRepository<Cabinet, Long> {
 }
 

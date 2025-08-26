@@ -64,7 +64,7 @@ public class AvailabilityServiceImpl implements AvailabilityService {
                         null,         // startTime
                         null,         // endTime
                         false,        // isOpen
-                        cabinetId.intValue() // cabinetId
+                        cabinetId // cabinetId
                 ));
     }
 

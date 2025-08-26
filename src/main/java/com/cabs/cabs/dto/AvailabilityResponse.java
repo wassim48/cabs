@@ -9,9 +9,9 @@ public class AvailabilityResponse {
     private LocalTime startTime;
     private LocalTime endTime;
     private boolean isOpen;
-    private Integer cabinetId;
+    private Long cabinetId;
 
-    public AvailabilityResponse(Integer id, DayOfWeek day, LocalTime startTime, LocalTime endTime, boolean isOpen, Integer cabinetId) {
+    public AvailabilityResponse(Integer id, DayOfWeek day, LocalTime startTime, LocalTime endTime, boolean isOpen, Long cabinetId) {
         this.id = id;
         this.day = day;
         this.startTime = startTime;
@@ -25,5 +25,5 @@ public class AvailabilityResponse {
     public LocalTime getStartTime() { return startTime; }
     public LocalTime getEndTime() { return endTime; }
     public boolean isOpen() { return isOpen; }
-    public Integer getCabinetId() { return cabinetId; }
+    public Long getCabinetId() { return cabinetId; }
 }

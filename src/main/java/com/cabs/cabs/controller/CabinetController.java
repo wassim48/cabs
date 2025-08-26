@@ -21,7 +21,7 @@ public class CabinetController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Cabinet> getById(@PathVariable Integer id) {
+    public ResponseEntity<Cabinet> getById(@PathVariable Long id) {
         return ResponseEntity.ok(service.getById(id));
     }
 
@@ -31,12 +31,12 @@ public class CabinetController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Cabinet> update(@PathVariable Integer id, @RequestBody Cabinet cabinet) {
+    public ResponseEntity<Cabinet> update(@PathVariable Long id, @RequestBody Cabinet cabinet) {
         return ResponseEntity.ok(service.update(id, cabinet));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
