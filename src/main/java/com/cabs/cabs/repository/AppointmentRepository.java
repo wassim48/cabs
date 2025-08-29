@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 import com.cabs.cabs.entity.Appointment;
 
 
-public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
+public interface AppointmentRepository extends JpaRepository<Appointment, Integer> {
 
     // Daily (group by DATE)
     @Query("SELECT FUNCTION('DATE', a.createdAt), COUNT(a) " +
@@ -74,6 +74,11 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
             "GROUP BY FUNCTION('HOUR', a.createdAt) " +
             "ORDER BY FUNCTION('HOUR', a.createdAt)")
     List<Object[]> getCountAppointmentsByHourByCabinet(@Param("cabinetId") Integer cabinetId);
+
+    List<Appointment> findByCabinetId(Integer cabinetId);
+    List<Appointment> findByClientId(UUID clientId);
+
+
 
 }
 
