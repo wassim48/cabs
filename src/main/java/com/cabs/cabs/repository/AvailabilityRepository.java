@@ -11,5 +11,5 @@ import java.util.Optional;
 @Repository
 public interface AvailabilityRepository extends JpaRepository<Availability, Integer> {
     List<Availability> findByCabinetId(Long cabinetId);
-    Optional<Availability> findByCabinetIdAndDay(Long cabinetId, DayOfWeek day);
+    Optional<Availability> findByCabinetIdAndDay(Integer cabinetId, DayOfWeek day);
 }

@@ -38,7 +38,7 @@ public class AvailabilityController {
 
     @GetMapping("/{day}")
     public AvailabilityResponse getAvailabilityForDay(
-            @PathVariable Long cabinetId,
+            @PathVariable Integer cabinetId,
             @PathVariable DayOfWeek day) {
         return availabilityService.getAvailabilityForDay(cabinetId, day);
     }

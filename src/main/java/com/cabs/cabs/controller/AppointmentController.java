@@ -4,6 +4,7 @@ import com.cabs.cabs.entity.Appointment;
 import com.cabs.cabs.service.AppointmentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
@@ -38,6 +39,7 @@ public class AppointmentController {
         return ResponseEntity.ok(appointment);
     }
 
+    @PreAuthorize("hasAuthority('ROLE_CLIENT')")
     @PostMapping
     public ResponseEntity<Appointment> make(@RequestBody Appointment appointment) {
         Appointment created = appointmentService.makeAppointment(appointment);

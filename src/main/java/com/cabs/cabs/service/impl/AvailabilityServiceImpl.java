@@ -10,6 +10,8 @@ import com.cabs.cabs.service.AvailabilityService;
 import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -22,6 +24,26 @@ public class AvailabilityServiceImpl implements AvailabilityService {
                                    CabinetRepository cabinetRepository) {
         this.availabilityRepository = availabilityRepository;
         this.cabinetRepository = cabinetRepository;
+    }
+
+    @Override
+    public boolean isCabinetOpenAt(Integer cabinetId, LocalDateTime dateTime) {
+        DayOfWeek day = dateTime.getDayOfWeek();
+        LocalTime time = dateTime.toLocalTime();
+
+        Availability availability = getAvailabilityForCabinetAndDay(cabinetId, day);
+        return isWithinWorkingHours(availability, time);
+    }
+
+    private Availability getAvailabilityForCabinetAndDay(Integer cabinetId, DayOfWeek day) {
+        return availabilityRepository.findByCabinetIdAndDay(cabinetId, day).orElse(null);
+    }
+
+    private boolean isWithinWorkingHours(Availability availability, LocalTime time) {
+        if (availability == null || !availability.getIsOpen()) {
+            return false;
+        }
+        return !time.isBefore(availability.getStartTime()) && !time.isAfter(availability.getEndTime());
     }
 
     @Override
@@ -54,7 +76,7 @@ public class AvailabilityServiceImpl implements AvailabilityService {
     }
 
     @Override
-    public AvailabilityResponse getAvailabilityForDay(Long cabinetId, DayOfWeek day) {
+    public AvailabilityResponse getAvailabilityForDay(Integer cabinetId, DayOfWeek day) {
         // Return a "closed" response if no availability exists
         return availabilityRepository.findByCabinetIdAndDay(cabinetId, day)
                 .map(this::toResponse)

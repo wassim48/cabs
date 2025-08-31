@@ -10,7 +10,7 @@ public class Cabinet {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
     
     @Column(name = "label", nullable = false)
     private String label;
@@ -71,9 +71,9 @@ public class Cabinet {
     }
     
     // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+
     public String getLabel() { return label; }
     public void setLabel(String label) { this.label = label; }
     

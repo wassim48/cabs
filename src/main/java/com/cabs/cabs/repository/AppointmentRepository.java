@@ -1,6 +1,8 @@
 package com.cabs.cabs.repository;
 
+import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -76,7 +78,9 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     List<Object[]> getCountAppointmentsByHourByCabinet(@Param("cabinetId") Integer cabinetId);
 
     List<Appointment> findByCabinetId(Integer cabinetId);
+    Optional<Appointment> findByTrackingCode(String trackingCode);
     List<Appointment> findByClientId(UUID clientId);
+    boolean existsByCabinetIdAndScheduledAt(Integer cabinetId, Date scheduledAt);
 
 
 
