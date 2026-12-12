@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 public class AuthUserDetails implements UserDetails {
     private final User user;
@@ -29,6 +30,8 @@ public class AuthUserDetails implements UserDetails {
         return List.of(new SimpleGrantedAuthority(role));
     }
 
+
+    public UUID getUserId() { return user.getId(); }
 
     @Override
     public String getPassword() { return user.getPassword(); }
